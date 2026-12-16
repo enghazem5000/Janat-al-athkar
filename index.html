@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>جنة الأذكار</title>
+    <meta name="theme-color" content="#0f5132">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f5132'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-size='55'>🕌</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f5132'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-size='55'>🕌</text></svg>">
+
+    <style>
+        :root {
+            --primary: #0f5132;
+            --primary-light: #198754;
+            --gold: #d4af37;
+            --bg-cream: #f8f5ee;
+            --text-dark: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #08331e);
+            color: white;
+            padding: 12px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .app-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .app-title h1 {
+            font-size: 1.3rem;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 6px 4px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .stat-icon { font-size: 1.2rem; display: block; }
+        .stat-label { font-size: 0.65rem; color: #d1e7dd; display: block; margin-bottom: 2px; }
+        .stat-numbers { font-size: 0.75rem; font-weight: bold; color: #fff; }
+        .stat-numbers span { color: var(--gold); }
+
+        .paradise-land {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 8px;
+            padding: 10px;
+            background: radial-gradient(circle at center, #e8f5e9 0%, #c8e6c9 100%);
+            overflow: hidden;
+        }
+
+        .land-zone {
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 16px;
+            border: 2px dashed #81c784;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 15px rgba(25, 135, 84, 0.08);
+        }
+
+        .zone-title {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--primary);
+            background: rgba(255,255,255,0.9);
+            padding: 2px 8px;
+            border-radius: 10px;
+            align-self: flex-start;
+            margin-bottom: 4px;
+            z-index: 2;
+        }
+
+        .zone-items {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 4px;
+            overflow-y: auto;
+            padding: 2px;
+        }
+
+        .reward-item {
+            font-size: 1.4rem;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0) translateY(15px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .palace-builder-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            width: 100%;
+        }
+
+        .palace-stages {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3px;
+            width: 90%;
+            max-width: 140px;
+            background: #e2e8f0;
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .palace-brick {
+            height: 14px;
+            background: #cbd5e1;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .palace-brick.built {
+            background: linear-gradient(45deg, #d4af37, #f3e5ab);
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.8);
+        }
+
+        .palace-progress-text {
+            font-size: 0.7rem;
+            color: #475569;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+
+        .completed-palaces {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            margin-top: 4px;
+            justify-content: center;
+            max-height: 45px;
+            overflow-y: auto;
+        }
+
+        .dhikr-panel {
+            background: white;
+            border-top-left-radius: 22px;
+            border-top-right-radius: 22px;
+            padding: 12px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            max-height: 38vh;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .panel-hint {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .dhikr-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+
+        .dhikr-btn {
+            background: var(--bg-cream);
+            border: 1.5px solid #e2d9c8;
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            text-align: right;
+        }
+
+        .dhikr-btn:active { transform: scale(0.97); background: #e9e2d0; }
+        .dhikr-text { font-size: 0.9rem; font-weight: bold; color: var(--primary); margin-bottom: 2px; }
+        .dhikr-reward-desc { font-size: 0.72rem; color: #555; }
+
+        .dhikr-badge {
+            background: var(--primary);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            min-width: 55px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dhikr-badge small { font-size: 0.6rem; color: var(--gold); }
+
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: rgba(15, 81, 50, 0.95);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="app-title">
+            <h1>🕌 جنة الأذكار</h1>
+            <div class="header-actions">
+                <button class="icon-btn" id="sound-toggle" onclick="toggleSound()">🔊 الصوت: يعمل</button>
+                <button class="icon-btn" onclick="confirmReset()">تصفير الأرض</button>
+            </div>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-box">
+                <span class="stat-icon">🏰</span>
+                <span class="stat-label">القصور</span>
+                <div class="stat-numbers">يوم: <span id="d-palace">0</span> | كل: <span id="t-palace">0</span></div>
+            </div>
+            <div class="stat-box">
+                <span class="stat-icon">🌴</span>
+                <span class="stat-label">النخيل</span>
+                <div class="stat-numbers">يوم: <span id="d-palm">0</span> | كل: <span id="t-palm">0</span></div>
+            </div>
+            <div class="stat-box">
+                <span class="stat-icon">🌳</span>
+                <span class="stat-label">الغراس</span>
+                <div class="stat-numbers">يوم: <span id="d-tree">0</span> | كل: <span id="t-tree">0</span></div>
+            </div>
+            <div class="stat-box">
+                <span class="stat-icon">💎</span>
+                <span class="stat-label">الكنوز</span>
+                <div class="stat-numbers">يوم: <span id="d-treasure">0</span> | كل: <span id="t-treasure">0</span></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="paradise-land">
+        <div class="land-zone">
+            <div class="zone-title">🏰 أرض القصور</div>
+            <div class="palace-builder-area">
+                <div class="palace-stages" id="palace-bricks"></div>
+                <div class="palace-progress-text" id="palace-step-text">بناء القصر: 0 / 10</div>
+                <div class="completed-palaces" id="zone-palaces"></div>
+            </div>
+        </div>
+
+        <div class="land-zone">
+            <div class="zone-title">🌴 واحة النخيل</div>
+            <div class="zone-items" id="zone-palms"></div>
+        </div>
+
+        <div class="land-zone">
+            <div class="zone-title">🌳 بساتين الغراس</div>
+            <div class="zone-items" id="zone-trees"></div>
+        </div>
+
+        <div class="land-zone">
+            <div class="zone-title">💎 الكنوز والأنهار</div>
+            <div class="zone-items" id="zone-treasures"></div>
+        </div>
+    </main>
+
+    <section class="dhikr-panel">
+        <div class="panel-hint">اضغط على الذكر لتعمير أرضك في الجنة (الحديث الصحيح)</div>
+        <div class="dhikr-grid">
+            <button class="dhikr-btn" onclick="addDhikr('palace')">
+                <div>
+                    <div class="dhikr-text">قراءة سورة الإخلاص كاملة</div>
+                    <div class="dhikr-reward-desc">10 مرات = قصر في الجنة (مسند أحمد)</div>
+                </div>
+                <div class="dhikr-badge">
+                    <span>🏰</span>
+                    <small id="btn-palace-count">0/10</small>
+                </div>
+            </button>
+
+            <button class="dhikr-btn" onclick="addDhikr('palm')">
+                <div>
+                    <div class="dhikr-text">سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ</div>
+                    <div class="dhikr-reward-desc">غُرست له نخلة في الجنة (الترمذي)</div>
+                </div>
+                <div class="dhikr-badge">
+                    <span>🌴</span>
+                    <small>+1</small>
+                </div>
+            </button>
+
+            <button class="dhikr-btn" onclick="addDhikr('tree')">
+                <div>
+                    <div class="dhikr-text">سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ</div>
+                    <div class="dhikr-reward-desc">غراس الجنة وخير مما طلعت عليه الشمس (مسلم والترمذي)</div>
+                </div>
+                <div class="dhikr-badge">
+                    <span>🌳</span>
+                    <small>+1</small>
+                </div>
+            </button>
+
+            <button class="dhikr-btn" onclick="addDhikr('treasure')">
+                <div>
+                    <div class="dhikr-text">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</div>
+                    <div class="dhikr-reward-desc">كنز من كنوز الجنة (البخاري ومسلم)</div>
+                </div>
+                <div class="dhikr-badge">
+                    <span>💎</span>
+                    <small>+1</small>
+                </div>
+            </button>
+
+            <button class="dhikr-btn" onclick="addDhikr('camel')">
+                <div>
+                    <div class="dhikr-text">تعلم أو قراءة آيتين من القرآن بالمسجد</div>
+                    <div class="dhikr-reward-desc">خير من ناقتين عظيمتين (صحيح مسلم)</div>
+                </div>
+                <div class="dhikr-badge">
+                    <span>🐪</span>
+                    <small>+1</small>
+                </div>
+            </button>
+
+            <button class="dhikr-btn" onclick="addDhikr('river')">
+                <div>
+                    <div class="dhikr-text">قراءة سورة الكوثر (اتّباع السنة)</div>
+                    <div class="dhikr-reward-desc">تذكير بنهر الكوثر في الجنة (صحيح مسلم)</div>
+                </div>
+                <div class="dhikr-badge">
+                    <span>🌊</span>
+                    <small>+1</small>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // محرك الصوت الهادئ (Web Audio API - يعمل بدون إنترنت)
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, duration, type = 'sine', volume = 0.08, delay = 0) {
+            if (!soundEnabled) return;
+            initAudio();
+            const now = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+        }
+
+        function playSoftTap(step = 0) {
+            // نغمة هادئة ترتفع قليلاً مع كل لبنة للقصر
+            const baseFreq = 392 + (step * 18); // Sol4 وما فوقها بهدوء
+            playTone(baseFreq, 0.22, 'sine', 0.07, 0);
+        }
+
+        function playRewardChime() {
+            // لحن خماسي هادئ ومبهج عند اكتمال الجزاء
+            playTone(523.25, 0.35, 'sine', 0.08, 0);    // C5
+            playTone(659.25, 0.35, 'sine', 0.08, 0.11); // E5
+            playTone(783.99, 0.55, 'sine', 0.09, 0.22); // G5
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-toggle').innerText = soundEnabled ? '🔊 الصوت: يعمل' : '🔇 الصوت: صامت';
+            if (soundEnabled) playSoftTap(2);
+        }
+
+        // بيانات التطبيق
+        const todayStr = new Date().toDateString();
+        let data = JSON.parse(localStorage.getItem('jannatAlAthkarData')) || {
+            lastDate: todayStr,
+            palaceSteps: 0,
+            daily: { palace: 0, palm: 0, tree: 0, treasure: 0 },
+            total: { palace: 0, palm: 0, tree: 0, treasure: 0 },
+            visuals: { palaces: 0, palms: 0, trees: 0, treasures: [] }
+        };
+
+        if (data.lastDate !== todayStr) {
+            data.lastDate = todayStr;
+            data.daily = { palace: 0, palm: 0, tree: 0, treasure: 0 };
+            saveData();
+        }
+
+        function saveData() {
+            localStorage.setItem('jannatAlAthkarData', JSON.stringify(data));
+            renderUI();
+        }
+
+        const bricksContainer = document.getElementById('palace-bricks');
+        for (let i = 0; i < 10; i++) {
+            const brick = document.createElement('div');
+            brick.className = 'palace-brick';
+            bricksContainer.appendChild(brick);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerHTML = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        function addDhikr(type) {
+            if (navigator.vibrate) navigator.vibrate(30);
+
+            if (type === 'palace') {
+                data.palaceSteps++;
+                if (data.palaceSteps >= 10) {
+                    data.palaceSteps = 0;
+                    data.daily.palace++;
+                    data.total.palace++;
+                    data.visuals.palaces++;
+                    playRewardChime();
+                    showToast('🎉 مبارك! اكتمل بناء قصر لك في الجنة 🏰');
+                } else {
+                    playSoftTap(data.palaceSteps);
+                }
+            } else if (type === 'palm') {
+                data.daily.palm++;
+                data.total.palm++;
+                data.visuals.palms++;
+                playRewardChime();
+            } else if (type === 'tree') {
+                data.daily.tree++;
+                data.total.tree++;
+                data.visuals.trees++;
+                playRewardChime();
+            } else if (type === 'treasure') {
+                data.daily.treasure++;
+                data.total.treasure++;
+                data.visuals.treasures.push('💎');
+                playRewardChime();
+            } else if (type === 'camel') {
+                data.daily.treasure++;
+                data.total.treasure++;
+                data.visuals.treasures.push('🐪');
+                playRewardChime();
+            } else if (type === 'river') {
+                data.daily.treasure++;
+                data.total.treasure++;
+                data.visuals.treasures.push('🌊');
+                playRewardChime();
+            }
+
+            saveData();
+        }
+
+        function renderUI() {
+            document.getElementById('d-palace').innerText = data.daily.palace;
+            document.getElementById('t-palace').innerText = data.total.palace;
+            document.getElementById('d-palm').innerText = data.daily.palm;
+            document.getElementById('t-palm').innerText = data.total.palm;
+            document.getElementById('d-tree').innerText = data.daily.tree;
+            document.getElementById('t-tree').innerText = data.total.tree;
+            document.getElementById('d-treasure').innerText = data.daily.treasure;
+            document.getElementById('t-treasure').innerText = data.total.treasure;
+
+            const bricks = document.querySelectorAll('.palace-brick');
+            bricks.forEach((b, idx) => {
+                if (idx < data.palaceSteps) b.classList.add('built');
+                else b.classList.remove('built');
+            });
+            document.getElementById('palace-step-text').innerText = `بناء القصر: ${data.palaceSteps} / 10`;
+            document.getElementById('btn-palace-count').innerText = `${data.palaceSteps}/10`;
+
+            const palacesZone = document.get
